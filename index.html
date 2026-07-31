@@ -1,0 +1,272 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Happy Girlfriend Day - A Love Story</title>
+  <meta name="description" content="A special romantic surprise created just for you. Happy Girlfriend Day." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,600;0,700;1,400;1,600&family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;1,300;1,400&family=Dancing+Script:wght@400;600;700&family=Inter:wght@300;400;500&display=swap"
+    rel="stylesheet" />
+  <link rel="stylesheet" href="style.css" />
+  <link rel="stylesheet" href="music-player.css" />
+</head>
+
+<body>
+  <canvas id="particle-canvas"></canvas>
+  <div id="roses-container"></div>
+  <div id="butterflies-container"></div>
+  <!-- ===== BACKGROUND AUDIO ===== -->
+  <audio id="bg-music" loop preload="auto">
+    <source src="song.mp3" type="audio/mpeg" />
+  </audio>
+
+  <!-- ===== FLOATING MUSIC PLAYER ===== -->
+  <div id="music-player" class="mp-hidden" role="region" aria-label="Music player">
+
+    <!-- Collapsed pill (always visible after intro) -->
+    <div id="mp-pill" class="mp-pill" title="Open music player">
+      <div class="mp-wave" id="mp-wave-icon">
+        <span class="mp-wave-bar"></span><span class="mp-wave-bar"></span>
+        <span class="mp-wave-bar"></span><span class="mp-wave-bar"></span>
+        <span class="mp-wave-bar"></span>
+      </div>
+      <span class="mp-pill-label">Aaj Din Chadheya</span>
+      <button class="mp-pill-toggle" id="mp-pill-toggle" aria-label="Expand player">&#9650;</button>
+    </div>
+
+    <!-- Expanded panel -->
+    <div id="mp-panel" class="mp-panel mp-panel-hidden">
+      <div class="mp-panel-header">
+        <div class="mp-song-info">
+          <span class="mp-note">&#9835;</span>
+          <div class="mp-song-text">
+            <p class="mp-song-title" id="mp-song-title">Aaj Din Chadheya</p>
+            <p class="mp-song-artist" id="mp-song-artist">&#9829; Rahat Fateh Ali Khan</p>
+          </div>
+        </div>
+        <button class="mp-close-btn" id="mp-close-btn" aria-label="Collapse player">&#9660;</button>
+      </div>
+
+      <!-- Progress bar -->
+      <div class="mp-progress-wrap">
+        <span class="mp-time" id="mp-current-time">0:00</span>
+        <div class="mp-progress-track" id="mp-progress-track" role="slider" aria-label="Seek" tabindex="0">
+          <div class="mp-progress-fill" id="mp-progress-fill"></div>
+          <div class="mp-progress-thumb" id="mp-progress-thumb"></div>
+        </div>
+        <span class="mp-time" id="mp-total-time">0:00</span>
+      </div>
+
+      <!-- Controls -->
+      <div class="mp-controls">
+        <button class="mp-btn mp-btn-mute" id="mp-mute-btn" aria-label="Mute">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
+            stroke-linejoin="round">
+            <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"></polygon>
+            <path d="M19.07 4.93a10 10 0 0 1 0 14.14" class="mp-vol-line-2"></path>
+            <path d="M15.54 8.46a5 5 0 0 1 0 7.07" class="mp-vol-line-1"></path>
+            <line x1="23" y1="9" x2="17" y2="15" class="mp-muted-x" style="display:none"></line>
+            <line x1="17" y1="9" x2="23" y2="15" class="mp-muted-x" style="display:none"></line>
+          </svg>
+        </button>
+
+        <button class="mp-btn mp-btn-play" id="mp-play-btn" aria-label="Play">
+          <svg id="mp-play-icon" viewBox="0 0 24 24" fill="currentColor">
+            <polygon points="5 3 19 12 5 21 5 3"></polygon>
+          </svg>
+          <svg id="mp-pause-icon" viewBox="0 0 24 24" fill="currentColor" style="display:none">
+            <rect x="6" y="4" width="4" height="16"></rect>
+            <rect x="14" y="4" width="4" height="16"></rect>
+          </svg>
+        </button>
+
+        <div class="mp-volume-wrap">
+          <input type="range" class="mp-volume-slider" id="mp-volume-slider" min="0" max="1" step="0.01" value="0.8"
+            aria-label="Volume" />
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div id="intro-screen">
+    <div class="intro-stars" id="intro-stars"></div>
+    <div class="intro-content">
+      <p class="intro-line1">Someone made something special for you</p>
+      <h1 class="intro-line2">Happy Girlfriend Day</h1>
+      <div class="music-btn-wrap">
+        <button class="music-btn" id="intro-music-btn" onclick="startMusic()">
+          <span>&#9835;</span> Play Love Song
+        </button>
+      </div>
+      <div class="open-btn-wrap">
+        <button class="open-btn" id="open-heart-btn" onclick="openWebsite()">
+          Open My Heart
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <nav class="hidden-nav" id="main-nav">
+    <a href="#hero" class="nav-logo">Our Story</a>
+    <ul class="nav-links">
+      <li><a href="#timeline">Timeline</a></li>
+      <li><a href="#gallery">Gallery</a></li>
+      <li><a href="#love-letter">Letter</a></li>
+      <li><a href="#carousel-section">Memories</a></li>
+    </ul>
+  </nav>
+
+  <div id="main-site">
+    <section id="hero">
+      <div class="hero-bg">
+        <div class="light-ray"></div>
+        <div class="light-ray"></div>
+        <div class="light-ray"></div>
+        <div class="light-ray"></div>
+      </div>
+      <div class="hero-content">
+        <p class="hero-tagline">A Love Story</p>
+        <h1 class="hero-title">Happy Girlfriend Day</h1>
+        <p class="hero-subtitle">Every moment with you is my favorite memory.</p>
+        <div class="photo-frame-wrap">
+          <div class="float-hearts" id="hero-hearts"></div>
+          <div class="photo-frame" id="hero-frame">
+            <img src="WhatsApp Image 2026-07-31 at 22.40.59.jpeg" alt="Our special photo" loading="eager" />
+            <div class="frame-corner tl"></div>
+            <div class="frame-corner tr"></div>
+            <div class="frame-corner bl"></div>
+            <div class="frame-corner br"></div>
+          </div>
+        </div>
+      </div>
+      <div class="scroll-indicator">
+        <div class="scroll-mouse"></div>
+        <span>Scroll to explore</span>
+      </div>
+    </section>
+
+    <section id="timeline">
+      <div class="timeline-line"></div>
+      <h2 class="section-title">Our Love Story</h2>
+      <p class="section-sub">Every chapter is my favourite</p>
+      <div class="timeline-items" id="timeline-items">
+        <div class="tl-item" data-animate>
+          <div class="tl-dot"></div>
+          <div class="tl-card">
+            <img class="tl-card-img" src="WhatsApp Image 2026-07-31 at 22.40.59.jpeg" alt="When We First Met" />
+            <div class="tl-card-body">
+              <p class="tl-date">The Beginning</p>
+              <h3 class="tl-title">When We First Met</h3>
+              <p class="tl-desc">The moment I saw you, something in my heart knew you were going to change everything.
+              </p>
+            </div>
+          </div>
+        </div>
+        <div class="tl-item" data-animate>
+          <div class="tl-dot"></div>
+          <div class="tl-card">
+            <img class="tl-card-img" src="WhatsApp Image 2026-07-31 at 22.40.59 (1).jpeg"
+              alt="When You Made Me Smile" />
+            <div class="tl-card-body">
+              <p class="tl-date">Pure Joy</p>
+              <h3 class="tl-title">When You Made Me Smile</h3>
+              <p class="tl-desc">Your laugh is my favourite sound. Your smile is my favourite sight. You make ordinary
+                days extraordinary.</p>
+            </div>
+          </div>
+        </div>
+        <div class="tl-item" data-animate>
+          <div class="tl-dot"></div>
+          <div class="tl-card">
+            <img class="tl-card-img" src="WhatsApp Image 2026-07-31 at 22.40.59 (2).jpeg" alt="Our Cute Moments" />
+            <div class="tl-card-body">
+              <p class="tl-date">Sweet Memories</p>
+              <h3 class="tl-title">Our Cute Moments</h3>
+              <p class="tl-desc">The little things we do together are the moments I treasure most in this whole world.
+              </p>
+            </div>
+          </div>
+        </div>
+        <div class="tl-item" data-animate>
+          <div class="tl-dot"></div>
+          <div class="tl-card">
+            <img class="tl-card-img" src="WhatsApp Image 2026-07-31 at 22.41.00.jpeg" alt="Forever" />
+            <div class="tl-card-body">
+              <p class="tl-date">Always and Forever</p>
+              <h3 class="tl-title">Forever</h3>
+              <p class="tl-desc">Every day with you feels like a blessing. I want to keep writing our story forever and
+                always.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="gallery">
+      <h2 class="section-title">Memory Gallery</h2>
+      <p class="section-sub">Every picture tells our story</p>
+      <div class="masonry-grid" id="masonry-grid"></div>
+    </section>
+
+    <section id="love-letter">
+      <h2 class="section-title">A Letter For You</h2>
+      <p class="section-sub">From my heart to yours</p>
+      <div class="envelope-wrap" onclick="openLetter()" role="button" tabindex="0">
+        <div class="envelope-outer" id="envelope">
+          <div class="env-flap"></div>
+          <div class="env-side-l"></div>
+          <div class="env-side-r"></div>
+          <div class="env-bottom"></div>
+          <div class="env-seal">&#128140;</div>
+        </div>
+      </div>
+      <p class="env-hint">Click the envelope to read your letter</p>
+    </section>
+
+    <div id="letter-modal" role="dialog" aria-modal="true">
+      <div class="letter-paper">
+        <button class="letter-close-btn" onclick="closeLetter()">X</button>
+        <div class="letter-greeting">My dearest love,</div>
+        <div class="letter-body" id="letter-text"></div>
+        <div class="letter-sign">Forever yours</div>
+        <div class="letter-deco">&#127801; &#128155; &#127800;</div>
+      </div>
+    </div>
+
+    <section id="carousel-section">
+      <h2 class="section-title">Our Memories</h2>
+      <p class="section-sub">Spinning through time together</p>
+      <div class="carousel-3d-wrap">
+        <div class="carousel-3d" id="carousel-3d"></div>
+      </div>
+      <div class="carousel-strip">
+        <div class="strip-track" id="strip-track"></div>
+      </div>
+    </section>
+
+    <footer>
+      <span class="footer-heart">&#10084;&#65039;</span>
+      <p class="footer-text">You are my today and all of my tomorrows.</p>
+      <p class="footer-sub">Happy Girlfriend Day - Made with infinite love</p>
+    </footer>
+  </div>
+
+  <div id="lightbox" role="dialog" aria-modal="true">
+    <button class="lb-close" onclick="closeLightbox()">X</button>
+    <img id="lb-img" src="" alt="Memory photo" />
+    <div class="lb-controls">
+      <button class="lb-btn" onclick="lbPrev()">&#8249;</button>
+      <button class="lb-btn" onclick="closeLightbox()">X</button>
+      <button class="lb-btn" onclick="lbNext()">&#8250;</button>
+    </div>
+  </div>
+
+  <script src="app.js"></script>
+  <script src="music-player.js"></script>
+</body>
+
+</html>
